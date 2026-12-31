@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Roman ↔ Decimal Converter</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <h1 class="title">Roman &harr; Decimal Converter</h1>
+        <p class="subtitle">
+          Convert canonical Roman numerals (I&ndash;MMMCMXCIX) and whole numbers (1&ndash;3999).
+        </p>
+      </header>
+
+      <section class="card" aria-labelledby="converter-heading">
+        <h2 id="converter-heading" class="visually-hidden">Converter</h2>
+
+        <form id="converter-form" novalidate>
+          <fieldset class="mode-fieldset">
+            <legend class="mode-legend">Conversion direction</legend>
+            <div class="segmented-control">
+              <label class="segment-option">
+                <input
+                  type="radio"
+                  name="direction"
+                  value="roman-to-decimal"
+                  checked
+                />
+                <span>Roman &rarr; Decimal</span>
+              </label>
+              <label class="segment-option">
+                <input
+                  type="radio"
+                  name="direction"
+                  value="decimal-to-roman"
+                />
+                <span>Decimal &rarr; Roman</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="field-group">
+            <label id="input-label" for="converter-input" class="field-label">
+              Roman numeral
+            </label>
+            <div class="input-row">
+              <input
+                id="converter-input"
+                class="text-input is-roman"
+                type="text"
+                name="value"
+                placeholder="e.g. XIV or MCMXCIV"
+                autocomplete="off"
+                autocapitalize="characters"
+                spellcheck="false"
+                aria-describedby="input-error"
+              />
+              <button type="submit" id="convert-btn" class="btn btn-primary">
+                Convert
+              </button>
+            </div>
+
+            <div
+              id="input-error"
+              class="status-banner status-error"
+              aria-live="polite"
+              hidden
+            >
+              <span class="status-icon" aria-hidden="true">!</span>
+              <span id="error-text" class="status-text"></span>
+            </div>
+
+            <p id="mode-notice" class="mode-notice" aria-live="polite" hidden></p>
+          </div>
+
+          <div class="options-row">
+            <label class="checkbox-label" for="auto-convert-checkbox">
+              <input
+                id="auto-convert-checkbox"
+                type="checkbox"
+                checked
+              />
+              <span>Convert as I type</span>
+            </label>
+          </div>
+        </form>
+
+        <div class="result-section">
+          <div class="result-header">
+            <span id="output-label" class="field-label">Decimal value</span>
+            <span id="success-badge" class="status-badge status-success" hidden>
+              <span class="status-icon" aria-hidden="true">&#10003;</span>
+              <span>Valid</span>
+            </span>
+          </div>
+
+          <div class="output-row">
+            <output
+              id="converter-output"
+              class="output-box"
+              for="converter-input"
+              aria-live="polite"
+            >
+              <span class="output-placeholder">Result will appear here</span>
+            </output>
+          </div>
+
+          <div class="result-actions">
+            <button type="button" id="copy-btn" class="btn btn-secondary" disabled>
+              Copy result
+            </button>
+            <button type="button" id="swap-btn" class="btn btn-secondary" disabled>
+              Swap &amp; flip
+            </button>
+            <span id="copy-feedback" class="copy-feedback" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="examples-section">
+          <span class="examples-label">Examples:</span>
+          <div id="examples-list" class="examples-list"></div>
+        </div>
+      </section>
+
+      <div class="secondary-grid">
+        <section class="card" aria-labelledby="symbols-heading">
+          <h2 id="symbols-heading" class="section-title">Roman Symbol Reference</h2>
+          <p class="section-note">
+            Only standard subtractive form is accepted (e.g. 4 is IV, 99 is XCIX).
+          </p>
+          <table class="symbol-table">
+            <thead>
+              <tr>
+                <th scope="col">Symbol</th>
+                <th scope="col">Value</th>
+              </tr>
+            </thead>
+            <tbody id="symbol-table-body"></tbody>
+          </table>
+        </section>
+
+        <section class="card" aria-labelledby="history-heading">
+          <div class="history-header">
+            <h2 id="history-heading" class="section-title">Recent Conversions</h2>
+            <button type="button" id="clear-history-btn" class="btn btn-ghost" disabled>
+              Clear
+            </button>
+          </div>
+          <p id="history-empty" class="section-note">No conversions yet.</p>
+          <ul id="history-list" class="history-list" hidden></ul>
+        </section>
+      </div>
+    </main>
+
+    <script src="roman.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
